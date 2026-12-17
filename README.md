@@ -1,6 +1,6 @@
 # Handover
 
-Ứng dụng nhập vật tư theo ca cho Optimain Transfer và WH. Phiên bản 1.4 chạy cục bộ bằng Python 3.9 trở lên, dùng SQLite và giao diện trên trình duyệt. Không cần cài thêm gói Python.
+Ứng dụng nhập vật tư theo ca cho Optimain Transfer và WH. Phiên bản 1.5 chạy cục bộ bằng Python 3.9 trở lên, dùng SQLite và giao diện trên trình duyệt. Không cần cài thêm gói Python.
 
 ## Chạy ứng dụng
 
@@ -20,6 +20,16 @@ Giữ cửa sổ lệnh mở. Nếu trình duyệt không tự mở, dùng đư�
 - Khai báo tên tài khoản Windows, người giao và màu dòng trong Cài đặt. Nếu có operators.json riêng, app đọc giá trị mặc định từ file này. Thiết lập đã lưu trong SQLite được ưu tiên.
 - Ca làm việc hiển thị góc trên bên phải theo giờ Việt Nam. Mặc định ca 1 từ 06h00 đến trước 14h30, ca 2 từ 14h30 đến trước 23h00. Ngoài giờ có thể chọn ca thủ công.
 - Giữ file dữ liệu, bản sao lưu, nhật ký và cấu hình tài khoản tại máy. Không đưa vào Git. Nhận diện tài khoản hỗ trợ nhập liệu, không phải xác thực người dùng.
+
+## Sửa và sao chép giao dịch
+
+Ở cả hai tab, cột Thao tác nằm bên trái lịch sử. Dùng nút bút chì để sửa, hai ô chồng nhau để sao chép và thùng rác để xóa. App yêu cầu xác nhận trước khi xóa. Dữ liệu đã xóa không thể hoàn tác trong app.
+
+- **Sửa** giữ tuần, ngày, ca và người giao gốc. Với Optimain, thay Qty sẽ tính lại Amount nếu có giá. Đổi SAP sẽ bỏ BM, Net Price và Amount cũ.
+- **Sao chép** giữ người nhận, vị trí và COST CENTER. Mã SAP được chọn sẵn. Nhập mã mới rồi nhấn Enter để chuyển tới Qty. Dòng mới dùng ngày, ca và người giao hiện tại. BM, giá và Amount không sao chép từ giao dịch cũ.
+- **Lưu và nhập tiếp** ghi dòng mới và giữ thông tin người nhận cho lần nhập kế tiếp. Bấm **Lưu dòng mới** khi hoàn tất. Bấm **Hủy** hoặc Esc để bỏ phần đang nhập.
+- **F2** chọn ô SAP. **Ctrl + K** tìm trong lịch sử. Mỗi trang có 50 dòng. Báo cáo Excel vẫn bao gồm toàn bộ tuần đã chọn.
+- Biểu tượng sóng trên thanh trên cùng cho phép giảm chuyển động. Giao diện cũng tôn trọng cài đặt giảm chuyển động của hệ điều hành.
 
 ## Đối chiếu History
 
