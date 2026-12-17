@@ -1,4 +1,4 @@
-"""Handover 1.4 — run with Python 3.9+ using a local SQLite database."""
+"""Handover 1.5 — run with Python 3.9+ using a local SQLite database."""
 import getpass
 import gzip
 import json
@@ -104,7 +104,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Cache-Control","no-store")
         self.send_header("Referrer-Policy","no-referrer")
         self.send_header("X-Frame-Options","DENY")
-        self.send_header("Content-Security-Policy","default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'")
+        self.send_header("Content-Security-Policy","default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'")
         self.send_header("Content-Length",str(len(raw)))
         self.end_headers()
         self.wfile.write(raw)
@@ -153,7 +153,7 @@ def start():
     with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server:
         server.host='127.0.0.1:'+str(server.server_port)
         url='http://'+server.host+'/'+TOKEN+'/'
-        print('Handover 1.4 - Ctrl+C to stop.\n'+url,flush=True)
+        print('Handover 1.5 - Ctrl+C to stop.\n'+url,flush=True)
         threading.Timer(0.25,webbrowser.open,args=(url,)).start()
         try:
             server.serve_forever()
@@ -166,9 +166,111 @@ HTML=r"""<!DOCTYPE html><html lang="vi"><meta charset="utf-8"><meta name="viewpo
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f6f8;color:#172e40;font:14px Arial,sans-serif;--green:#12634e}header,.flex,button,nav,.step,footer{display:flex;align-items:center;gap:10px}header{background:#102b3c;color:white;height:68px;padding:0 3.3%;gap:15px}header strong{font-size:21px;letter-spacing:-.6px}header small{color:#ccdae2}svg{width:18px;height:18px;flex:none;vertical-align:middle}header>svg{color:#b3ec79;width:33px;height:33px}main{width:93.4%;max-width:1720px;margin:28px auto}.push{margin-left:auto}button,input,select{font:inherit;border:1px solid #ced8df;background:white;color:inherit;border-radius:7px;height:40px;padding:0 12px;min-width:0}button{font-weight:600;cursor:pointer;justify-content:center;white-space:nowrap}button:hover{filter:brightness(.95)}.primary{background:var(--green);color:white;border:0;padding:0 19px}header button{background:#203f50;border-color:#456270}h1{margin:0;font-size:28px;letter-spacing:-.85px}h2{font-size:17px;margin:0;letter-spacing:-.25px}small,footer,p{color:#607486;font-size:13px;line-height:1.55}.badge,.qty{font-size:12px;border-radius:6px;padding:5px 9px;background:#e2f3e9;color:#12634e;font-weight:600}.badge{color:#d5ebfb;background:#294858}section,dialog{background:white;border:1px solid #dce4e8;border-radius:14px;box-shadow:0 2px 4px #18314906;overflow:hidden}section{margin-top:21px}nav{padding:17px 22px;flex-wrap:wrap}nav>svg,h2 svg{color:var(--green);width:21px;height:21px}.meta{font-size:13px;color:#506779;gap:8px}.meta b{color:#173348}.meta i{height:16px;width:1px;background:#d5dfe4;margin:0 9px}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px 16px;padding:20px 22px;border-top:1px solid #e4ebef}label{grid-column:span 2;font-weight:600;font-size:13px;display:block}input,select,.step{display:block;width:100%;margin-top:8px;font-weight:400;font-size:14px;height:41px}input:focus,select:focus{outline:2px solid #87c9ae;border-color:#187d5b}input:read-only{background:#f2f6f8;color:#485e70;border-color:#e1e8ec}label small{float:right;font-size:11px;color:var(--green)}.step{display:flex;gap:0;border:1px solid #ced8df;border-radius:7px}.step button,.step input{border:none;background:transparent;margin:0;text-align:center}.step button{font-size:20px;color:#31596a}.step input{padding:0;appearance:textfield}.step input::-webkit-inner-spin-button{display:none}.actions{padding:13px 22px;background:#f9fbfc;border-top:1px solid #e4ebef}.plain{border:0;background:none;color:#465e70}.scroll{overflow:auto;max-height:420px}table{width:100%;border-collapse:separate;border-spacing:0;white-space:nowrap;font-size:13px;text-align:left}th,td{padding:0 10px;height:42px;border-bottom:1px solid #e6ecef}th{background:#92d050;color:#142e1b;position:sticky;top:0;border-right:1px solid #84bd49;height:39px}td{max-width:200px;overflow:hidden;text-overflow:ellipsis}td:nth-child(4){font-weight:bold;color:#136852}td:nth-child(3),td:nth-child(7){text-align:center}td:nth-child(7){font-weight:bold}tbody tr:hover{background:#f1f9f4}footer{padding:12px 21px}nav input,nav select{margin:0;width:auto;height:36px;font-size:13px}nav input{width:245px}.circle{border-radius:50%;background:#d9f4bd;color:#1c492a;font-weight:bold;display:grid;place-items:center;width:34px;height:34px}dialog{padding:24px;width:455px;color:inherit;box-shadow:0 16px 55px #102b3c33}dialog::backdrop{background:#112a3f66}dialog label{margin:18px 0}dialog .line{padding:13px 0;border-bottom:1px solid #e3eaee}dialog .actions{margin:20px -24px -24px}dialog input[type=file]{padding:9px}#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#123747;color:white;padding:14px 22px;border-radius:8px}#toast:empty{display:none}.sap{position:relative}.sap svg{position:absolute;right:12px;bottom:12px;color:var(--green)}.sap input{border-color:#348565;padding-right:34px;font-weight:bold}.sap input::-webkit-calendar-picker-indicator{opacity:0}#user{font-size:13px}.wide{grid-column:span 3}.big{grid-column:span 4}.one{grid-column:span 1}#status{font-size:12px}
 @media(max-width:1080px){.grid{grid-template-columns:repeat(6,1fr)}.grid label{grid-column:span 2}.meta,.actions,.top{flex-wrap:wrap}.one{min-width:0}header small{display:none}}@media(max-width:710px){.grid{grid-template-columns:1fr 1fr;padding:15px}.grid label{grid-column:span 1}.grid .big,.grid .sap{grid-column:span 2}header{gap:7px}header .badge,header>svg,.circle,.meta i{display:none}header strong{font-size:17px}h1{font-size:23px;width:100%}.push{margin-left:0}header .push{margin-left:auto}nav{padding:14px}.meta{width:100%}nav input{width:100%}.actions{padding:12px}.step button{padding:0 9px}}
-.wh th{background:#92d050}.wh #note:read-only{background:#e6f6de}.top button[id]{font-size:18px;min-width:100px} [hidden]{display:none!important}dialog{max-height:90vh;overflow:auto}#toast{z-index:100}input:read-only#note{background:#e8f6dd}button:disabled{opacity:.5}#feedback{overflow-wrap:anywhere} @media(max-width:900px){.top{flex-wrap:wrap}} dialog:has(#mapping){width:min(940px,96vw)}.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:16px}.pair label{grid-column:auto;margin:0}#reviewBM td{max-width:none}#reviewBM td:nth-child(4){color:#12634e}#reviewBM td:nth-child(7){text-align:left;font-weight:400;color:#915005}#mapping label{margin:10px 0}#mapping p{margin:8px 0}body.wh #bmAction{display:none}.top{flex-wrap:wrap}#prefs .panel{padding:18px 22px;border-top:1px solid #e5ebef}#prefs .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}#prefs a{color:#12634e;font-weight:bold}progress{flex:1;width:120px;accent-color:#12634e;height:16px}.operator{margin:13px 0;align-items:end}.operator label{flex:1}.operator input[type=color]{padding:3px;cursor:pointer}#events td{max-width:none;text-align:left;font-weight:normal;white-space:normal}#events td:last-child{min-width:250px}#settingsBtn{font-size:15px}.scroll th{background:#92d050}tbody tr:hover td{background:#ffffff33}.top{gap:8px}#prefs input[type=file]{padding:9px}#pct{min-width:46px}#feedback{color:#12634e;font-weight:600}dialog:has(.auditBox){width:min(970px,96vw)}.auditBox{background:#f7faf9;border:1px solid #c6ded5;border-radius:10px;padding:14px;margin:12px 0;overflow-wrap:anywhere}.auditBox>.flex{flex-wrap:wrap}.auditFile{background:white;padding:12px;border-radius:7px;margin:10px 0;border:1px solid #e0e6e3}.auditBox p{margin:6px 0}.auditBox .scroll{margin-top:10px}.auditBox td:nth-child(7),#reviewBM .auditBox td:nth-child(7){color:#a44110;text-align:left;max-width:none}.auditBox td:nth-child(6){font-weight:bold}.auditBox th,.auditBox td{height:34px}#reviewBM{scroll-margin:12px}#shiftNow{display:flex;align-items:center;gap:9px;color:#d9f4bd;border-left:1px solid #476173;padding-left:16px;font-size:15px;white-space:nowrap}#shiftNow span{font-size:13px;color:#eef6fc}#shiftNow b{font-weight:700}@media(max-width:740px){#shiftNow span,#shiftNow svg{display:none}#shiftNow{font-size:13px;padding-left:8px}header{flex-wrap:wrap;height:auto;min-height:66px;padding:10px}header button{max-width:44vw;overflow:hidden}} </style>
-<header><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"><path d="M16 2 29 9v14l-13 7L3 23V9zM3 9l13 7 13-7M16 16v14M10 5l13 7v6"/></svg><strong>Handover</strong><small class="push">Tài khoản PC</small><button onclick="account()" id="user"></button><span class="circle" id="avatar"></span><div id="shiftNow" aria-live="polite"></div></header>
-<p id="loading" style="text-align:center">Đang tải danh mục vật tư…</p><main inert><div class="flex top"><button id="ot" onclick="settings(false);tab(false)">Optimain Transfer</button><button id="wt" onclick="settings(false);tab(true)">WH</button><button id="settingsBtn" onclick="settings(true)">Cài đặt</button><button class="push" onclick="storageMenu()">Sao lưu</button><button id="bmAction" onclick="openBM()" style="font-size:14px">Điền BM No. &amp; giá</button><button id="exportBtn" class="primary" onclick="report()"><i data-i="down"></i>Xuất Excel</button></div><div id="prefs" hidden>
+.wh th{background:#92d050}.wh #note:read-only{background:#e6f6de}.top button[id]{font-size:18px;min-width:100px} [hidden]{display:none!important}dialog{max-height:90vh;overflow:auto}#toast{z-index:100}input:read-only#note{background:#e8f6dd}button:disabled{opacity:.5}#feedback{overflow-wrap:anywhere} @media(max-width:900px){.top{flex-wrap:wrap}} dialog:has(#mapping){width:min(940px,96vw)}.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:16px}.pair label{grid-column:auto;margin:0}#reviewBM td{max-width:none}#reviewBM td:nth-child(4){color:#12634e}#reviewBM td:nth-child(7){text-align:left;font-weight:400;color:#915005}#mapping label{margin:10px 0}#mapping p{margin:8px 0}body.wh #bmAction{display:none}.top{flex-wrap:wrap}#prefs .panel{padding:18px 22px;border-top:1px solid #e5ebef}#prefs .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}#prefs a{color:#12634e;font-weight:bold}progress{flex:1;width:120px;accent-color:#12634e;height:16px}.operator{margin:13px 0;align-items:end}.operator label{flex:1}.operator input[type=color]{padding:3px;cursor:pointer}#events td{max-width:none;text-align:left;font-weight:normal;white-space:normal}#events td:last-child{min-width:250px}#settingsBtn{font-size:15px}.scroll th{background:#92d050}tbody tr:hover td{background:#ffffff33}.top{gap:8px}#prefs input[type=file]{padding:9px}#pct{min-width:46px}#feedback{color:#12634e;font-weight:600}dialog:has(.auditBox){width:min(970px,96vw)}.auditBox{background:#f7faf9;border:1px solid #c6ded5;border-radius:10px;padding:14px;margin:12px 0;overflow-wrap:anywhere}.auditBox>.flex{flex-wrap:wrap}.auditFile{background:white;padding:12px;border-radius:7px;margin:10px 0;border:1px solid #e0e6e3}.auditBox p{margin:6px 0}.auditBox .scroll{margin-top:10px}.auditBox td:nth-child(7),#reviewBM .auditBox td:nth-child(7){color:#a44110;text-align:left;max-width:none}.auditBox td:nth-child(6){font-weight:bold}.auditBox th,.auditBox td{height:34px}#reviewBM{scroll-margin:12px}#shiftNow{display:flex;align-items:center;gap:9px;color:#d9f4bd;border-left:1px solid #476173;padding-left:16px;font-size:15px;white-space:nowrap}#shiftNow span{font-size:13px;color:#eef6fc}#shiftNow b{font-weight:700}@media(max-width:740px){#shiftNow span,#shiftNow svg{display:none}#shiftNow{font-size:13px;padding-left:8px}header{flex-wrap:wrap;height:auto;min-height:66px;padding:10px}header button{max-width:44vw;overflow:hidden}} :root{--ease:cubic-bezier(.2,.75,.22,1);--edge:#d9e3e6;--ink:#123142;--muted:#506876;--focus:#008261}
+body{--green:#026849;font-family:"Segoe UI",system-ui,sans-serif;color:var(--ink);background:radial-gradient(ellipse at 80% 0,#d8f2e9aa,transparent 49%),#eff4f6;min-height:100vh;font-variant-numeric:tabular-nums}
+header{height:74px;padding-inline:max(3%,(100vw - 1720px)/2);position:relative;background:linear-gradient(108deg,#092333,#113747 56%,#0b3840);box-shadow:0 2px 8px #0a2c3917;gap:12px}
+header strong{font-size:23px;letter-spacing:-.85px}header small{color:#c3d6dc}header .circle{color:#004637;background:linear-gradient(150deg,#daffcf,#83e7bb);box-shadow:inset 0 1px 2px #fff9,0 2px 8px #001c2766}
+header>svg{color:#a4f2bc;width:34px;height:34px}
+header #user{background:#ffffff0c;border-color:#ffffff38;box-shadow:none}
+#shiftNow{padding:10px 15px;border:1px solid #98f3cc38;background:#6deaac15;border-radius:12px;color:#bcffce;margin-left:6px}#shiftNow span{color:#d9f4ed}
+main{width:94%;margin:22px auto 32px}
+button,input,select,.step{border-radius:10px;border-color:#cad9df;transition:border-color .17s,background-color .17s,box-shadow .2s,transform .22s var(--ease);font-family:inherit}
+button{height:41px;box-shadow:0 2px 3px #12314208;gap:8px;line-height:1.15;padding:0 15px}
+button:hover{filter:none}button:enabled:hover{transform:translateY(-1.5px);box-shadow:0 4px 11px #122d3915;border-color:#72a59a}
+button:enabled:active{transform:translateY(1px) scale(.985);box-shadow:inset 0 2px 5px #001b191a}
+button.plain,.step button{box-shadow:none}button.plain:hover,.step button:hover{box-shadow:none;background:#e8f1f2}
+button.primary{background:linear-gradient(175deg,#008564,#00664f);box-shadow:0 3px 0 #004e3d,0 6px 10px #005c4321,inset 0 1px #ffffff44}
+button.primary:hover{box-shadow:0 3px 0 #004e3d,0 8px 16px #00664f28}
+button.primary:active{transform:translateY(2px)}
+:focus-visible{outline:3px solid #098768;outline-offset:3px}header button:focus-visible{outline-color:#baffd3}
+.top{gap:10px}.top button[id]{font-size:14px;min-width:0}.rail{position:relative;display:flex;align-items:center;gap:3px;border-radius:14px;background:#dfe9ec;box-shadow:inset 0 1px 3px #102b3c14,0 1px white;padding:4px;isolation:isolate}
+.rail button,.rail button.primary,.rail button:enabled:hover{box-shadow:none;background:none;border:0;transform:none;height:39px;font-size:14px!important;color:#405966;padding:0 16px;z-index:1}
+.rail button.primary{color:#075c47}.rail button:not(.primary):hover{color:#003e31;background:#ffffff55}
+#indicator{position:absolute;left:0;top:4px;height:39px;background:white;border:1px solid #c8dad7;border-radius:11px;box-shadow:0 2px 4px #002e3415;transition:transform .36s var(--ease),width .36s var(--ease);pointer-events:none}
+section{margin-top:18px;border-radius:19px;box-shadow:0 2px 3px #14324304,0 7px 23px #133a4307;border:1px solid var(--edge)}
+h2{font-size:18px;font-weight:680;letter-spacing:-.5px}
+#work section:first-child nav{position:relative;isolation:isolate;min-height:84px;padding:8px 24px 8px 12px;gap:14px;background:radial-gradient(ellipse at 0 80%,#ddf7ed,transparent 53%),linear-gradient(100deg,#f3fcf8,#fff 69%)}
+#work section:first-child nav:before{content:"";z-index:-1;position:absolute;inset:0 60% 0 0;background:radial-gradient(#6db9a259 .9px,transparent 1.2px) 0 0/13px 13px;mask-image:linear-gradient(90deg,black,transparent 84%)}
+#titleBlock h2{font-size:21px;letter-spacing:-.68px}#titleBlock small{font-weight:650;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:#08684e}
+.meta{padding:9px 13px;background:white;border:1px solid #e1e9eb;box-shadow:0 2px 6px #17354906;border-radius:11px}.meta svg{color:#007851}
+.grid{padding:19px 24px 22px;gap:17px 18px;border-color:#e0ebec}
+.grid label{min-width:0;font-size:13px;letter-spacing:.03px;color:#274452}.grid label small{font-weight:550;letter-spacing:0}
+input:not([type=checkbox]),select,.step{height:42px}input::placeholder{color:#657984;opacity:1}
+input:read-only{background:#f1f5f7;color:#365363;border-color:#e2e9ec}.grid input:read-only{cursor:default}
+input:focus,select:focus,.step:focus-within{outline:none;border-color:var(--focus);box-shadow:0 0 0 3px #00a67826}
+.step input:focus{box-shadow:none}.step{overflow:hidden}.step button{background:#f3f7f8;border-radius:8px;font-size:19px;width:40px;height:100%}.step input{font-weight:650}
+.sap input{letter-spacing:.3px;color:#055946}.sap input::placeholder{letter-spacing:0;font-weight:400}
+#entry .actions{padding:14px 24px 16px;background:#fbfdfd}.actions small svg{color:#267565}
+#work section+section nav{padding:15px 22px;gap:10px}#work section+section nav>svg{color:#06785c}
+#work nav input[type=search],#work nav select{height:37px;max-width:100%}
+#search{padding-left:34px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23516f77' stroke-width='2'%3E%3Ccircle cx='10' cy='10' r='6'/%3E%3Cpath d='m15 15 6 6'/%3E%3C/svg%3E") no-repeat 10px center/17px}
+.qty{border-radius:20px;padding:5px 11px}.scroll{scrollbar-color:#a9c4c3 #eef3f5;scrollbar-width:thin}
+#historyTable{font-size:13px}#historyTable th{font-size:12.5px;height:40px;z-index:1}
+#historyTable td{height:43px;border-color:#132d3f14;color:inherit}
+#historyTable td:nth-child(4){font-weight:700}
+#historyTable tr:hover:not(.emptyRow) td{background:#ffffff22;box-shadow:inset 0 -2px #005c4859}
+#historyTable tr:hover:not(.emptyRow) td:first-child{box-shadow:inset 4px 0 #006d58,inset 0 -2px #005c4859}
+#historyTable td.emptyCell{height:114px;text-align:center;background:#fbfdfd;max-width:none;color:#45616d;font-size:14px}
+#historyTable .emptyCell svg{color:#388975;display:block;width:27px;height:27px;margin:0 auto 7px}
+#historyTable .emptyCell small{display:block;margin-top:4px}
+#work footer{padding:10px 18px 10px 22px;flex-wrap:wrap;border-top:1px solid #e7edef}
+footer .plain{color:#914035;font-size:13px;height:34px}
+#pager{display:flex;align-items:center;gap:8px;margin-left:auto}#pager button{height:31px;width:32px;padding:3px}#pager button:disabled{cursor:default}
+#status:before{content:"";display:inline-block;width:7px;height:7px;background:#138961;box-shadow:0 0 0 3px #e4f6ee;border-radius:50%;margin:0 10px 1px 2px}
+dialog{border:1px solid #fff;border-radius:19px;box-shadow:0 28px 86px #0d2c4252;max-height:90dvh}dialog::backdrop{background:#0a233960;backdrop-filter:blur(5px)}
+dialog[open]{animation:enterDialog .26s var(--ease)}dialog[open]::backdrop{animation:shade .19s ease}
+@keyframes enterDialog{from{opacity:0;transform:perspective(850px) translateY(10px) rotateX(-5deg) scale(.98)}to{opacity:1;transform:none}}
+@keyframes shade{from{opacity:0}to{opacity:1}}
+#toast:not(:empty){background:#103e38;color:#fff;max-width:92vw;border:1px solid #3e746b;border-radius:13px;box-shadow:0 8px 22px #122f4236;animation:notifyIn .3s var(--ease)}
+@keyframes notifyIn{from{opacity:0;transform:translate(-50%,12px)}}
+#prefs nav{background:linear-gradient(110deg,#edf9f5,white 65%)}#prefs h3{margin-top:28px}#prefs .panel{padding:21px 24px}#prefs #feedback{min-height:21px}
+#prefs #events td{padding-block:9px}.operator{padding:11px 15px;border-radius:13px;background:#f6f9fa}.operator button{color:#9a4133}
+#motionToggle{color:#d5f2ee;padding:0;width:36px;height:36px;flex:none;background:none;border-color:#ffffff35}
+#motionToggle[aria-pressed=true]{background:#d8f7df;color:#114338}
+.scene{position:relative;flex:0 0 102px;height:70px;perspective:460px}
+.scene:before{content:"";position:absolute;inset:64% 13% 0;background:#0a564c47;filter:blur(6px);border-radius:50%}
+.rig,.solid{position:absolute;transform-style:preserve-3d;left:50%;top:50%;width:0;height:0}
+.rig{transform:translateY(4px) rotateX(var(--pitch,-27deg)) rotateY(var(--yaw,-37deg));transition:transform .45s var(--ease)}
+body.wh .rig{transform:translateY(4px) rotateX(var(--pitch,-27deg)) rotateY(calc(var(--yaw,-37deg) + 90deg))}
+.solid{transform:translate3d(var(--x),var(--y),var(--z))}.solid i{position:absolute;background:var(--a);border-radius:2px;box-shadow:inset 0 0 0 .6px #08373425;backface-visibility:hidden;overflow:hidden}
+.solid i:nth-child(-n+2){width:var(--w);height:var(--h);top:calc(var(--h)/-2);left:calc(var(--w)/-2);transform:translateZ(calc(var(--d)/2));background:linear-gradient(130deg,#ffffff17,transparent),var(--a)}
+.solid i:nth-child(2){transform:rotateY(180deg) translateZ(calc(var(--d)/2))}
+.solid i:nth-child(3),.solid i:nth-child(4){height:var(--h);width:var(--d);top:calc(var(--h)/-2);left:calc(var(--d)/-2);background:var(--b);transform:rotateY(90deg) translateZ(calc(var(--w)/2))}
+.solid i:nth-child(4){transform:rotateY(-90deg) translateZ(calc(var(--w)/2))}
+.solid i:last-child{width:var(--w);height:var(--d);left:calc(var(--w)/-2);top:calc(var(--d)/-2);transform:rotateX(90deg) translateZ(calc(var(--h)/2));background:var(--c)}
+.parcel i:last-child:after,.parcel i:nth-child(-n+2):after{content:"";position:absolute;left:39%;width:21%;height:100%;background:#fff9}
+.parcel i:nth-child(-n+2):after{height:27%}.parcel i:nth-child(3):after,.parcel i:nth-child(4):after{content:"";position:absolute;inset:42% 16% 18% 30%;background:repeating-linear-gradient(90deg,#244343 0 1px,#fff 1px 3px);border:1px solid white}
+@media(max-width:1150px){.top{gap:8px}.top button,.rail button{padding:0 11px}.grid{column-gap:12px}#work section+section nav{gap:7px}}
+@media(max-width:960px){.rail{width:100%}.rail button{flex:auto}.top .push{margin-left:auto}.grid .one{grid-column:span 2}header small{display:none}#motionToggle{margin-left:auto}header #user{margin-left:0}.grid label{grid-column:span 2}}
+@media(max-width:710px){main{margin:12px auto 22px;width:95%}.rail button{font-size:13px!important;padding:0 7px}.rail button svg{display:none}.top button[id]{font-size:13px!important}.top>button{font-size:13px;padding:0 9px;gap:5px}.top .push{margin-left:0}.top>button svg{display:none}.top{gap:6px}.grid{padding:15px;gap:14px 12px}.grid label,.grid .one{grid-column:span 1}.grid .wide,.grid .big,.grid .sap{grid-column:span 2}#work section:first-child nav{padding:8px 13px 12px;gap:6px}.scene{transform:scale(.86);flex-basis:84px}#titleBlock h2{font-size:19px}.meta{justify-content:center;padding:9px 5px;gap:6px}#entry .actions{padding:12px;justify-content:end}.actions small{width:100%}#work section+section nav{padding:14px 12px}#work nav select{flex:1;min-width:92px;padding:0 6px}#work footer{padding:10px 12px;gap:5px}#pager{margin-left:auto}#status{width:100%}.operator{flex-wrap:wrap}.operator label{min-width:110px}#prefs .panel{padding:14px}.actions{flex-wrap:wrap}header{padding:10px 3%;gap:6px}header #user{font-size:12px;padding:0 8px}header strong{font-size:16px}#motionToggle{width:31px;height:31px}#shiftNow{padding:9px 7px;margin-left:0}#historyTable .emptyCell{white-space:normal}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,dialog::backdrop{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+html.quiet *,html.quiet *:before,html.quiet *:after,html.quiet dialog::backdrop{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.scene{pointer-events:auto}
+#historyTable th:first-child,#historyTable td.rowTools{position:sticky;left:0;z-index:2;box-shadow:2px 0 4px #16314312;padding:0 9px;text-align:center}
+#historyTable th:first-child{z-index:3}
+#historyTable .rowTools{background:#f7fafb;border-right:1px solid #d7e4e6;width:123px}
+.rowTools div{display:flex;gap:3px;justify-content:center}.rowTools button{width:34px;height:34px;box-shadow:none;border-radius:8px;border:1px solid transparent;padding:0;background:transparent;color:#415974}
+.rowTools button:nth-child(2){background:#dcf3e9;color:#006948}.rowTools button:last-child{color:#af4439}
+.rowTools button:hover{background:white;border-color:#91b9b1}.rowTools button:last-child:hover{background:#ffebe8;border-color:#ebafa9}
+.rowTools svg{width:17px;height:17px}
+#historyTable th:first-child{min-width:122px}
+#historyTable td:nth-child(4),#historyTable td:nth-child(7){font-weight:400;text-align:left}
+#historyTable td:nth-child(4),#historyTable td:nth-child(8){text-align:center}
+#historyTable td:nth-child(5),#historyTable td:nth-child(8){font-weight:700}
+#historyTable .emptyCell div{position:sticky;left:0;max-width:92vw}
+#modeInfo{background:#e3f6ee;border-top:1px solid #c7e7da;padding:10px 24px;font-size:13px;color:#075842;font-weight:600}
+button.danger{background:#ae3428;color:white;border:0}#historyScroll{scroll-padding-left:124px}
+#historyTable tr:hover td.rowTools{background:#f7fafb}
+@media(max-width:710px){.rowTools button{width:31px}#historyTable th:first-child{min-width:105px}#historyTable td.rowTools{width:105px;padding:0 4px}.top>button{flex:1}#historyTable .emptyCell div{max-width:84vw}#motionToggle{margin-left:auto}}
+
+#entry .actions{flex-wrap:wrap}#entry .actions small{flex:1 1 270px}#entry .actions button{flex-shrink:0}
+#historyTable td.rowTools{z-index:1}#historyTable th{z-index:2}
+#historyTable th:first-child{z-index:3}
+@media(max-width:710px){#entry .actions small{flex-basis:100%}#entry .actions button{padding:0 10px;font-size:13px}#entry .actions{gap:6px}.top button#bmAction{min-width:auto}.meta{flex-wrap:wrap}#historyTable td.emptyCell{text-align:left}#historyTable .emptyCell div{text-align:center}}
+@media(max-width:380px){.rail button{padding:0 4px;font-size:12px!important}.top>button{padding-inline:6px}.top button#bmAction{font-size:12px!important}#entry .actions button{padding:0 7px}.operator{padding:8px}}
+</style>
+<header><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"><path d="M16 2 29 9v14l-13 7L3 23V9zM3 9l13 7 13-7M16 16v14M10 5l13 7v6"/></svg><strong>Handover</strong><small class="push">Tài khoản PC</small><button id="motionToggle" onclick="toggleMotion()" aria-label="Giảm chuyển động"><i data-i="motion"></i></button><button onclick="account()" id="user"></button><span class="circle" id="avatar"></span><div id="shiftNow" aria-live="off"></div></header>
+<p id="loading" style="text-align:center">Đang tải danh mục vật tư…</p><main inert><div class="flex top"><div class="rail" role="group" aria-label="Chức năng"><div id="indicator"></div><button id="ot" onclick="navigateTo('ot')"><i data-i="arrows"></i>Optimain Transfer</button><button id="wt" onclick="navigateTo('wt')"><i data-i="warehouse"></i>WH</button><button id="settingsBtn" onclick="navigateTo('settingsBtn')"><i data-i="tune"></i>Cài đặt</button></div><button class="push" onclick="storageMenu()"><i data-i="db"></i>Sao lưu</button><button id="bmAction" onclick="openBM()"><i data-i="file"></i>Điền BM No. &amp; giá</button><button id="exportBtn" class="primary" onclick="report()"><i data-i="down"></i>Xuất Excel</button></div><div id="prefs" hidden>
 <section><nav><h2>Cập nhật dữ liệu</h2><span class="qty" id="totals"></span><a class="push" href="Database-Mau.xlsx" download>Tải file mẫu Excel · 6 sheet</a></nav>
 <div class="panel"><div class="pair"><label>Danh mục<select id="type" onchange="schema();progress(0,'Chờ chọn file')"><option>Vật tư</option><option>Người nhận</option><option>Vietnamese · Remarks</option><option>COST CENTER</option></select></label><label>File Excel<input type="file" id="file" accept=".xlsx" onchange="progress(0,'Sẵn sàng')"></label></div>
 <p id="schemaText"></p><div class="flex"><progress id="meter" value="0" max="100"></progress><b id="pct">0%</b><button class="primary" id="importBtn" onclick="readDb()">Cập nhật</button></div>
@@ -183,21 +285,21 @@ HTML=r"""<!DOCTYPE html><html lang="vi"><meta charset="utf-8"><meta name="viewpo
 <div class="flex"><button type="button" onclick="operatorRow('','','#ffffff')">+ Người giao</button><button class="plain push" type="button" onclick="showCfg(defaults)">Đặt lại mặc định</button><button class="primary">Lưu cài đặt</button></div></form></section>
 <section><nav><h2>Nhật ký hoạt động</h2><small>200 sự kiện mới nhất</small><button class="push" onclick="refreshLogs()">Làm mới</button><button onclick="downloadLogs()">Tải nhật ký</button></nav><div class="scroll"><table><thead><tr><th>Thời gian (VN)</th><th>Tài khoản</th><th>Trạng thái</th><th>Hoạt động</th></tr></thead><tbody id="events"></tbody></table></div></section>
 </div>
-<div id="work"><section><nav><i data-i="box"></i><h2>Nhập vật tư</h2><div class="push flex meta" id="meta"></div><select id="manualShift" onchange="time()" hidden><option value="">Chọn ca ngoài giờ</option><option value="1">Ca 1</option><option value="2">Ca 2</option></select></nav>
-<form id="entry"><div class="grid">
-<label class="sap wide">SAP No<input id="sap" list="codes" required placeholder="Nhập hoặc quét mã SAP" oninput="lookup()"><i data-i="scan"></i></label>
+<div id="work"><section><nav><div class="scene" id="scene" aria-hidden="true"><div class="rig" id="rig"><span class="solid " style="--x:0px;--y:15px;--z:0px;--w:54px;--h:5px;--d:48px;--a:#305065;--b:#163649;--c:#658b96"><i></i><i></i><i></i><i></i><i></i></span><span class="solid parcel" style="--x:-12px;--y:3px;--z:-11px;--w:23px;--h:19px;--d:21px;--a:#467b83;--b:#225562;--c:#93c8c4"><i></i><i></i><i></i><i></i><i></i></span><span class="solid parcel" style="--x:12px;--y:3px;--z:-11px;--w:23px;--h:19px;--d:21px;--a:#1b9c83;--b:#08695f;--c:#69dfb8"><i></i><i></i><i></i><i></i><i></i></span><span class="solid parcel" style="--x:-12px;--y:3px;--z:11px;--w:23px;--h:19px;--d:21px;--a:#14ab81;--b:#00765a;--c:#70e1b0"><i></i><i></i><i></i><i></i><i></i></span><span class="solid parcel" style="--x:12px;--y:3px;--z:11px;--w:23px;--h:19px;--d:21px;--a:#f1ad48;--b:#c47c32;--c:#ffda84"><i></i><i></i><i></i><i></i><i></i></span><span class="solid parcel" style="--x:-6px;--y:-16px;--z:-5px;--w:24px;--h:18px;--d:23px;--a:#92dd74;--b:#54ac61;--c:#ceffa7"><i></i><i></i><i></i><i></i><i></i></span></div></div><div id="titleBlock"><small id="formTag">Optimain Transfer</small><h2 id="formTitle">Nhập vật tư</h2></div><div class="push flex meta" id="meta"></div><select id="manualShift" aria-label="Chọn ca ngoài giờ" onchange="time()" hidden><option value="">Chọn ca ngoài giờ</option><option value="1">Ca 1</option><option value="2">Ca 2</option></select></nav>
+<div id="modeInfo" hidden role="status"></div><form id="entry"><div class="grid">
+<label class="sap wide">SAP No<input id="sap" list="codes" required title="F2 · Nhập hoặc quét mã SAP" aria-keyshortcuts="F2" placeholder="Nhập hoặc quét mã SAP" oninput="lookup()"><i data-i="scan"></i></label>
 <label class="big">Name<small>Tự điền</small><input readonly id="part" placeholder="Tên vật tư"></label>
 <label>MPN No<input id="mpn" readonly placeholder="Theo SAP"></label>
-<label>Qty<div class="step"><button type="button" onclick="q.stepDown()">−</button><input id="q" type="number" value="1" min="1" required><button type="button" onclick="q.stepUp()">+</button></div></label>
+<label>Qty<div class="step"><button type="button" aria-label="Giảm số lượng" onclick="q.stepDown()">−</button><input id="q" aria-label="Số lượng" type="number" value="1" min="1" required><button type="button" aria-label="Tăng số lượng" onclick="q.stepUp()">+</button></div></label>
 <label class="one">Unit<select id="unit"><option>PC<option>ROL<option>CAR<option>M<option>PAK</select></label>
 <label class="wide">Receiver<input id="rec" list="names" required placeholder="Nhập người nhận" oninput="receiver()"></label>
 <label><span id="localLabel">Location</span><input id="loc" oninput="costLookup()" list="places" required placeholder="Chọn hoặc nhập"></label>
 <label>COST CENTER<small id="costSource"></small><input id="cost" oninput="costSource.textContent='Nhập tay'" list="centers" required placeholder="Chọn hoặc nhập"></label>
 <label>Delivery by<input readonly id="by"></label>
 <label class="wide"><span id="remarkLabel">Remark</span><small id="remarkOrigin"></small><select hidden id="choice"></select><input id="note" placeholder="Thêm ghi chú"></label>
-</div><div class="flex actions"><small class="flex"><i data-i="info"></i><span id="hint"></span></small><button class="plain push" type="button" onclick="resetEntry()">Nhập lại</button><button class="primary"><i data-i="plus"></i>Thêm dòng</button></div></form></section>
-<section><nav><i data-i="list"></i><h2>Lịch sử bàn giao</h2><span class="qty" id="count"></span><input class="push" type="search" placeholder="Tìm SAP, tên vật tư, người nhận…" id="search" oninput="draw()"><select id="yearFilter" aria-label="Năm" onchange="yearChange()"></select><select id="week" onchange="draw()"></select><select id="locationFilter" onchange="draw()"></select></nav><div class="scroll"><table><thead id="heads"></thead><tbody id="rows"></tbody></table></div><footer><span id="status"></span><span class="push"><button class="plain" onclick="undoLast()">Bỏ dòng gần nhất</button></span></footer></section></div></main>
-<datalist id="codes"></datalist><datalist id="names"></datalist><datalist id="places"></datalist><datalist id="centers"><option>5244041000<option>5244042000</datalist><dialog id="modal"></dialog><div id="toast"></div>
+</div><div class="flex actions"><small class="flex"><i data-i="info"></i><span id="hint"></span></small><button class="plain push" type="button" onclick="resetEntry()" id="resetLabel">Nhập lại</button><button type="submit" id="saveNext" hidden>Lưu và nhập tiếp</button><button class="primary" id="submitEntry"><i data-i="plus"></i>Thêm dòng</button></div></form></section>
+<section><nav><i data-i="list"></i><h2>Lịch sử bàn giao</h2><span class="qty" id="count"></span><input class="push" type="search" placeholder="Tìm SAP, tên vật tư, người nhận…" id="search" aria-label="Tìm kiếm lịch sử" aria-keyshortcuts="Control+k" title="Ctrl + K" oninput="draw()"><select id="yearFilter" aria-label="Năm" onchange="yearChange()"></select><select id="week" aria-label="Tuần" onchange="draw()"></select><select id="locationFilter" aria-label="Vị trí" onchange="draw()"></select></nav><div id="historyScroll" class="scroll" tabindex="0" role="region" aria-label="Lịch sử bàn giao"><table id="historyTable"><thead id="heads"></thead><tbody id="rows"></tbody></table></div><footer><span id="status"></span><div id="pager" hidden><button id="prevPage" onclick="draw(page-1)" aria-label="Trang trước">‹</button><span id="paging"></span><button id="nextPage" onclick="draw(page+1)" aria-label="Trang sau">›</button></div><small class="push">F2 · Nhập SAP &nbsp; / &nbsp; Ctrl + K · Tìm kiếm</small></footer></section></div></main>
+<datalist id="codes"></datalist><datalist id="names"></datalist><datalist id="places"></datalist><datalist id="centers"><option>5244041000<option>5244042000</datalist><dialog id="modal"></dialog><div id="toast" role="status"></div>
 <script>/*# Blue Oak Model License
 
 Version 1.0.0
@@ -2121,7 +2223,15 @@ software or this license, under any kind of legal claim.***
   }
 })(typeof exports === 'undefined' ? (this.sax = {}) : exports)
 </script><script>
-const $=id=>document.getElementById(id),symbols={db:'M3 6a9 3 0 1 0 18 0 9 3 0 1 0-18 0v12a9 3 0 0 0 18 0V6M3 12a9 3 0 0 0 18 0',down:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',box:'M12 2 22 7v10l-10 5-10-5V7zM2 7l10 5 10-5M12 12v10M7 4.5l10 5',scan:'M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5M7 8v8m4-8v8m3-8v8m3-8v8',info:'M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20M12 11v5m0-9v.5',plus:'M12 4v16M4 12h16',list:'M3 4h18v16H3zM3 9h18M3 14h18M9 9v11',date:'M3 5h18v16H3zM3 10h18M8 3v4m8-4v4',clock:'M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20M12 6v6l4 2',file:'M5 2h10l5 5v15H5zM9 11l7 7m0-7-7 7'};
+const $=id=>document.getElementById(id),symbols={
+ edit:'M14 5l5 5M4 20l5-1L21 7l-5-5L4 14z',
+ copy:'M9 9h12v12H9zM15 6V3H3v12h3',
+ trash:'M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',
+ check:'M4 12l5 5L20 6',
+ arrows:'M3 7h17l-4-4m5 14H4l4 4',
+ warehouse:'M2 21V8l10-5 10 5v13H2zM6 21V10h12v11M6 14h12M6 17h12',
+ motion:'M2 12h4l3-8 5 16 3-8h5',
+ tune:'M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z',db:'M3 6a9 3 0 1 0 18 0 9 3 0 1 0-18 0v12a9 3 0 0 0 18 0V6M3 12a9 3 0 0 0 18 0',down:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',box:'M12 2 22 7v10l-10 5-10-5V7zM2 7l10 5 10-5M12 12v10M7 4.5l10 5',scan:'M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5M7 8v8m4-8v8m3-8v8m3-8v8',info:'M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20M12 11v5m0-9v.5',plus:'M12 4v16M4 12h16',list:'M3 4h18v16H3zM3 9h18M3 14h18M9 9v11',date:'M3 5h18v16H3zM3 10h18M8 3v4m8-4v4',clock:'M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20M12 6v6l4 2',file:'M5 2h10l5 5v15H5zM9 11l7 7m0-7-7 7'};
 function icon(i){return '<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="'+symbols[i]+'"/></svg>'}
 document.querySelectorAll('[data-i]').forEach(a=>a.outerHTML=icon(a.dataset.i))
 const whRows=[],translations=[],opRows=[],opHeaders='Week|Date|Shift|SAP No|Name|MPN No|Qty|Unit|Net Price|Receiver|BM No.|Location|COST CENTER|Delivery by|Amount|Remark'.split('|'),opGroups=['KS','VK','Toolroom and Lab'],users={},esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),opts=a=>a.map(x=>'<option>'+esc(x)+'</option>').join('')
@@ -2149,7 +2259,7 @@ function lists(){
 }
 function lookup(){
  let id=sap.value.trim();if(wh)mapVN()
- let [n,m,u]=parts.get(id)||[]
+ let [n,m,u]=parts.get(id)||[];if(actionMode&&id===String(actionMode.row[3])){const r=actionMode.row;n=r[4];m=r[5];u=r[7]}
  part.value=n||'';mpn.value=m||'';unit.value=['PC','CAR','ROL','M','PAK'].includes(u)?u:cfg.defaultUnit
  sap.setCustomValidity(n||!id?'':'Không tìm thấy mã SAP trong Database')
  let hits=[];if(id.length>=3&&!n)for(let k of parts.keys()){if(k.startsWith(id))hits.push(k);if(hits.length===15)break}
@@ -2201,7 +2311,7 @@ function styledXML(xml){
 async function boot(){
  try{
  let init=await api('data');pc=init.user;state=init.data;rev=state.rev;seedData=init.seed;vn=new Map(init.translations)
- if(init.operators?.length&&validCfg({...defaults,operators:init.operators}))defaults.operators=init.operators;loadCfg();setup();time();setInterval(time,15000);tab(cfg.firstTab==='wh');document.querySelector('main').inert=false;$('loading').remove();sap.focus()
+ if(init.operators?.length&&validCfg({...defaults,operators:init.operators}))defaults.operators=init.operators;loadCfg();setup();time();setInterval(time,15000);tab(cfg.firstTab==='wh');installUX();document.querySelector('main').inert=false;$('loading').remove();sap.focus()
  }catch(e){$('loading').textContent='Kiểm tra Handover.py và handover.db. '+e.message}
 }
 function operatorRow(id,name,color){
@@ -2281,12 +2391,6 @@ async function restore(file){
  if(data.settings){if(!validCfg(data.settings))throw Error('Cấu hình không hợp lệ');change.settings=data.settings}backup();await commit(change,'Khôi phục bản sao JSON');location.reload()
  }catch(e){alert(e.message)}
 }
-async function undoLast(){
- if(!extra.length)return
- let r=extra[0]
- if(!confirm('Bỏ dòng gần nhất '+r[3]+' · '+r[6]+' '+r[7]+' · '+r[1]+'?'))return
- try{await commit({[wh?'wh':'op']:extra.slice(1)},'Bỏ dòng '+(wh?'WH':'Optimain')+' · '+r[3]);extra.shift();filters()}catch(e){alert(e.message)}
-}
 function mapVN(){
  let list=wh?vn.get(sap.value.trim())||[]:[]
  choice.hidden=!wh||list.length<2;choice.required=!choice.hidden;choice.disabled=choice.hidden
@@ -2305,22 +2409,205 @@ function time(now=new Date()){
  d.setHours(0,0,0,0);d.setDate(d.getDate()+4-(d.getDay()||7))
  const y=d.getFullYear(),w=Math.ceil(((d-new Date(y,0,1))/86400000+1)/7)+'/'+y
  meta.innerHTML=icon('date')+'Tuần <b>'+w+'</b><i></i>Ngày <b>'+date+'</b>'
- manualShift.hidden=!!shift
+ const editStamp=typeof actionMode!=='undefined'&&actionMode?.kind==='edit'?actionMode.row:null
+ if(editStamp)meta.innerHTML=icon('date')+'Tuần <b>'+esc(editStamp[0])+'</b><i></i>Ngày <b>'+esc(editStamp[1])+'</b> · Ca '+esc(editStamp[2])
+ manualShift.hidden=!!shift||!!editStamp
  if(shift)manualShift.value=''
  const chosen=shift||Number(manualShift.value)
  const hours=shift===1?cfg.begin1+' – '+cfg.begin2:shift===2?cfg.begin2+' – '+cfg.finish2:chosen?'Chọn thủ công':''
  $('shiftNow').innerHTML=icon('clock')+'<b>'+(chosen?'Ca '+chosen:'Ngoài ca')+'</b><span>'+esc(hours)+'</span>'
  return [w,date,chosen]
 }
-function resetEntry(){entry.reset();manualShift.value='';time();identity();lookup();receiver();sap.focus()}
+let actionMode=null, page=0, quiet=false
+const pageSize=50
+function isQuiet(){return quiet||window.matchMedia('(prefers-reduced-motion: reduce)').matches}
+function animateUI(node,frames,ms=260){
+ if(!node?.animate||isQuiet())return
+ node.getAnimations().forEach(a=>a.cancel())
+ node.animate(frames,{duration:ms,easing:'cubic-bezier(.2,.75,.22,1)'})
+}
+function showMotion(){
+ document.documentElement.classList.toggle('quiet',quiet)
+ const toggle=$('motionToggle')
+ toggle.setAttribute('aria-pressed',String(isQuiet()))
+ toggle.title=isQuiet()?'Đang giảm chuyển động':'Giảm chuyển động'
+ if(isQuiet())$('rig').removeAttribute('style')
+}
+function toggleMotion(){
+ quiet=!quiet;showMotion()
+ try{localStorage.setItem('handover.motion',String(quiet))}catch{}
+ msg(isQuiet()?'Đang giảm chuyển động':'Đã bật chuyển động')
+}
+function alignRail(){
+ const active=$('prefs').hidden?(wh?wt:ot):$('settingsBtn')
+ for(let button of [ot,wt,$('settingsBtn')])button.setAttribute('aria-pressed',String(button===active))
+ const indicator=$('indicator')
+ indicator.style.width=active.offsetWidth+'px'
+ indicator.style.transform='translateX('+active.offsetLeft+'px)'
+}
+function navigateTo(view){
+ if(busy||writing||$(view).getAttribute('aria-pressed')==='true')return
+ if(actionMode){if(!confirm('Hủy thay đổi chưa lưu để chuyển tab?'))return;resetEntry()}
+ let goSettings=view==='settingsBtn'
+ settings(goSettings)
+ if(!goSettings)tab(view==='wt')
+ alignRail()
+ const target=goSettings?$('prefs'):$('work')
+ animateUI(target,[{opacity:.55,transform:'translateY(7px)'},{opacity:1,transform:'translateY(0)'}])
+ if(!goSettings)sap.focus({preventScroll:true})
+}
+function installUX(){
+ try{quiet=localStorage.getItem('handover.motion')==='true'}catch{}
+ showMotion();alignRail()
+ window.addEventListener('resize',alignRail)
+ document.fonts?.ready.then(alignRail)
+ if('ResizeObserver' in window)new ResizeObserver(alignRail).observe($('indicator').parentElement)
+ window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',showMotion)
+ const stage=$('scene'),rig=$('rig')
+ let raf=0
+ stage.addEventListener('pointermove',e=>{
+  if(e.pointerType!=='mouse'||isQuiet())return
+  const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5
+  cancelAnimationFrame(raf)
+  raf=requestAnimationFrame(()=>{rig.style.setProperty('--yaw',(-37+x*30)+'deg');rig.style.setProperty('--pitch',(-27-y*16)+'deg')})
+ })
+ stage.addEventListener('pointerleave',()=>{cancelAnimationFrame(raf);rig.removeAttribute('style')})
+ document.addEventListener('keydown',e=>{
+  if(e.defaultPrevented||modal.open||writing||!$('prefs').hidden)return
+  if(e.key==='F2'){e.preventDefault();sap.focus();sap.select()}
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('search').focus();$('search').select()}
+  if(e.key==='Escape'&&actionMode){e.preventDefault();resetEntry()}
+ })
+}
+function rowTools(index,r){
+ const label=esc(r[3]+' · '+r[wh?8:9])
+ return '<td class="rowTools"><div>'+[['edit','Sửa'],['copy','Sao chép'],['trash','Xóa']].map(([op,t])=>'<button type="button" title="'+t+'" aria-label="'+t+' '+label+'" onclick="handleRow(\''+op+'\','+index+')">'+icon(op)+'</button>').join('')+'</div></td>'
+}
+function rowColor(bg){
+ const rgb=[1,3,5].map(i=>parseInt(bg.slice(i,i+2),16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4)
+ return .2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2]>.18?'#081a24':'white'
+}
+function draw(nextPage=0){
+ const text=norm($('search').value),year=$('yearFilter').value
+ const result=all().map((r,i)=>({r,i})).filter(({r})=>(!year||r[0].endsWith('/'+year))&&(!week.value||r[0]===week.value)&&(!locationFilter.value||r[11]===locationFilter.value)&&norm(r.join(' ')).includes(text))
+ page=Math.max(0,Math.min(nextPage,Math.ceil(result.length/pageSize)-1))
+ const first=page*pageSize,last=Math.min(first+pageSize,result.length)
+ count.textContent=result.length+' dòng'
+ rows.innerHTML=result.slice(first,last).map(({r,i})=>{
+  const bg=paint(r)
+  return '<tr style="background:'+bg+';color:'+rowColor(bg)+'">'+rowTools(i,r)+r.map(v=>'<td title="'+esc(v)+'">'+esc(v)+'</td>').join('')+'</tr>'
+ }).join('')||'<tr class="emptyRow"><td class="emptyCell" colspan="'+(headers.length+1)+'"><div>'+icon('box')+(extra.length?'Không có dòng phù hợp':'Chưa có giao dịch')+'<small>'+(extra.length?'Thử thay đổi bộ lọc hoặc từ khóa.':'Nhập mã SAP để bắt đầu bàn giao.')+'</small></div></td></tr>'
+ $('status').textContent='Đã lưu trên máy · '+extra.length+' giao dịch'
+ $('pager').hidden=result.length<=pageSize
+ $('paging').textContent=(result.length?first+1:0)+'–'+last+' / '+result.length
+ $('prevPage').disabled=!page;$('nextPage').disabled=last>=result.length
+ $('historyScroll').scrollTop=0
+}
+function renderMode(){
+ const mode=actionMode?.kind,editing=mode==='edit',copying=mode==='copy'
+ $('saveNext').hidden=!copying
+ $('formTitle').textContent=editing?'Sửa dòng bàn giao':copying?'Sao chép dòng':'Nhập vật tư'
+ $('submitEntry').innerHTML=icon(editing?'check':'plus')+(editing?'Lưu thay đổi':copying?'Lưu dòng mới':'Thêm dòng')
+ $('resetLabel').textContent=mode?'Hủy':'Nhập lại'
+ $('formTag').textContent=wh?'WH':'Optimain Transfer'
+ $('modeInfo').hidden=!mode
+ if(mode){
+  const row=actionMode.row
+  $('modeInfo').textContent=editing?'Dòng gốc · '+row[3]+' · '+row[1]+' · Ca '+row[2]+' · '+row[wh?8:9]:'Giữ người nhận, vị trí và COST CENTER. Nhập mã SAP và số lượng mới.'
+ }
+ $('hint').textContent=editing?(wh?'Giữ ngày, ca và người giao của dòng gốc.':'Đổi SAP sẽ xóa BM và giá cũ. Đổi Qty sẽ tính lại Amount.'):copying?'Dòng mới dùng ngày và ca hiện tại. Dòng gốc được giữ nguyên.':wh?'Remarks tự điền theo SAP No từ sheet Vietnamese.':'Dùng Điền BM No. & giá để cập nhật các dòng đã lưu theo tuần.'
+ $('user').disabled=editing;$('bmAction').disabled=!!mode
+}
+function resetEntry(){
+ actionMode=null;entry.reset();manualShift.value='';time();identity();lookup();receiver();renderMode();sap.focus()
+}
+function handleRow(kind,index){
+ const r=extra[index]
+ if(!r||writing||busy)return
+ if(kind==='trash'){
+  if(actionMode)return msg('Hãy lưu hoặc hủy thao tác hiện tại trước khi xóa.')
+  popup('Xóa dòng bàn giao?', '<p>'+esc(r[1])+' · Ca '+esc(r[2])+' · '+esc(r[wh?8:9])+'</p><p><b>'+esc(r[3])+' · '+esc(r[4])+'</b><br>'+esc(r[6])+' '+esc(r[7])+' · '+esc(r[11])+'</p><p>Thao tác này không thể hoàn tác.</p><div class="actions flex"><button autofocus class="push" onclick="modal.close()">Hủy</button><button class="danger" id="removeRow">Xóa dòng</button></div>')
+  $('removeRow').onclick=()=>deleteRow(index,r)
+  return
+ }
+ if((actionMode||sap.value||rec.value||note.value)&&!confirm('Thay nội dung đang nhập bằng dòng đã chọn?'))return
+ actionMode={kind,index,row:r}
+ sap.value=r[3];lookup();q.value=r[6];unit.value=r[7]
+ rec.value=r[wh?8:9];loc.value=r[11];cost.value=r[12];costSource.textContent='Đã lưu'
+ if(kind==='edit'){by.value=r[wh?10:13];by.readOnly=true}else{identity();if(!by.value)by.value=r[wh?10:13]}
+ if(!wh)note.value=r[15]||''
+ else if(!choice.hidden&&r[9]){
+  if(![...choice.options].some(o=>o.value===r[9]))choice.add(new Option(r[9],r[9]))
+  choice.value=r[9]
+ }else if(choice.hidden&&r[9])note.value=r[9]
+ renderMode();time()
+ $('entry').scrollIntoView({block:'center',behavior:isQuiet()?'instant':'smooth'})
+ const target=kind==='copy'?sap:q;target.focus({preventScroll:true});target.select()
+ animateUI($('modeInfo'),[{opacity:0,transform:'translateY(-5px)'},{opacity:1,transform:'none'}])
+}
+async function writeRows(next,message){
+ await commit({[wh?'wh':'op']:next},message)
+ if(wh)whExtra=next;else opExtra=next
+ extra=next
+}
+async function deleteRow(index,source){
+ if(writing||extra[index]!==source)return
+ const next=extra.slice();next.splice(index,1)
+ try{
+  await writeRows(next,'Xóa '+(wh?'WH':'Optimain')+' · '+source[3]+' × '+source[6]+' · '+source[1]+' · '+source[wh?8:9])
+  modal.close();redrawSaved();msg('Đã xóa dòng '+source[3])
+ }catch(e){alert(e.message)}
+}
+function redrawSaved(){
+ const old=[week.value,locationFilter.value,$('search').value,page]
+ filters()
+ if(weeks().includes(old[0]))week.value=old[0]
+ if(extra.some(r=>r[11]===old[1]))locationFilter.value=old[1]
+ $('search').value=old[2];draw(old[3])
+}
+function makeRow(isWH,values,original){
+ let {stamp,id,name,mpn,qty,unit,receiver,by,location,cost,remark}=values
+ const base=[...(original?original.slice(0,3):stamp),id,name,mpn,qty,unit]
+ if(isWH)return [...base,receiver,remark,original?original[10]:by,location,cost]
+ const keep=original&&String(original[3])===id
+ const price=keep?original[8]:'',bm=keep?original[10]:''
+ const amount=price!==''&&price!=null&&Number.isFinite(+price)?Number(price)*qty:''
+ return [...base,price,receiver,bm,location.toUpperCase(),cost,original?original[13]:by,amount,remark]
+}
+entry.onsubmit=async e=>{
+ e.preventDefault()
+ if(writing)return
+ const editing=actionMode?.kind==='edit',copying=actionMode?.kind==='copy'
+ const old=editing?actionMode.row:null
+ if(editing&&extra[actionMode.index]!==old)return alert('Dòng đã thay đổi. Hãy hủy và chọn lại.')
+ if(!part.value||!by.value.trim())return msg('Kiểm tra mã SAP và người giao.')
+ let stamp=time()
+ if(!editing&&!stamp[2])return msg('Ngoài giờ làm việc. Hãy chọn ca để lưu.')
+ if(![rec,loc,cost].every(a=>a.value.trim()))return msg('Kiểm tra thông tin người nhận')
+ const row=makeRow(wh,{stamp,id:sap.value.trim(),name:part.value,mpn:mpn.value,qty:+q.value,unit:unit.value,receiver:rec.value.trim(),by:by.value.trim(),location:loc.value.trim(),cost:cost.value.trim(),remark:wh&&!choice.hidden?choice.value:note.value},old)
+ const next=extra.slice()
+ if(editing)next[actionMode.index]=row;else next.unshift(row)
+ const op=editing?'Sửa':copying?'Sao chép':'Thêm'
+ const prev=actionMode?.row
+ try{await writeRows(next,op+' '+(wh?'WH':'Optimain')+' · '+(prev?prev[3]+' × '+prev[6]+' → ':'')+row[3]+' × '+row[6]+' · '+by.value)}catch(err){return alert(err.message)}
+ if(!editing&&!Object.hasOwn(users,pc))try{localStorage.setItem('handover.by.'+pc,by.value.trim())}catch{}
+ if(editing)redrawSaved();else{$('yearFilter').value='';filters();$('historyScroll').scrollLeft=0}
+ const again=copying&&e.submitter===$('saveNext')
+ resetEntry()
+ if(again){
+  actionMode={kind:'copy',index:0,row}
+  rec.value=row[wh?8:9];loc.value=row[11];cost.value=row[12];by.value=row[wh?10:13]
+  costSource.textContent='Đã lưu';q.value=1;manualShift.value=String(stamp[2]);renderMode();time();sap.focus()
+ }
+ if(!editing)animateUI(rows.firstElementChild,[{opacity:.25,transform:'translateY(-4px)'},{opacity:1,transform:'none'}])
+ animateUI($('scene'),[{transform:'translateY(0)'},{transform:'translateY(-5px)'},{transform:'translateY(0)'}],350)
+ msg((editing?'Đã sửa ':copying?'Đã lưu dòng mới ':'Đã thêm ')+row[3]+' · '+row[6]+' '+row[7])
+}
 function all(){return extra.concat(raw)}
 function filters(){let y=$('yearFilter'),previous=y.value;y.innerHTML='<option value="">Tất cả năm</option>'+opts(years());y.value=years().includes(previous)?previous:'';week.innerHTML='<option value="">Tất cả tuần</option>'+opts(weeks());locationFilter.innerHTML='<option value="">Tất cả vị trí</option>'+opts([...new Set(all().map(r=>r[11]))]);$('search').value='';draw()}
-function draw(){let a=all().filter(r=>(!$("yearFilter").value||r[0].endsWith("/"+$("yearFilter").value))&&(!week.value||r[0]==week.value)&&(!locationFilter.value||r[11]==locationFilter.value)&&r.join(' ').toLowerCase().includes($('search').value.toLowerCase()));count.textContent=a.length+' dòng';rows.innerHTML=a.slice(0,400).map(r=>'<tr style="background:'+paint(r)+'">'+r.map(v=>'<td title="'+esc(v)+'">'+esc(v)+'</td>').join('')+'</tr>').join('')||'<tr><td colspan="16">Không tìm thấy dòng phù hợp.</td></tr>';$('status').textContent=(a.length>400?'Hiển thị 400 dòng đầu · ':'')+'SQLite · '+extra.length+' giao dịch'}
 function msg(m){toast.textContent=m;clearTimeout(timer);timer=setTimeout(()=>toast.textContent='',3800)}
-sap.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();if(sap.reportValidity())q.focus()}}
-entry.onsubmit=async e=>{e.preventDefault();if(writing)return;if(!part.value||!by.value.trim())return msg('Kiểm tra mã SAP và người giao.');let t=time();if(!t[2])return msg('Ngoài giờ làm việc. Hãy chọn ca để lưu.');if(![rec,loc,cost].every(a=>a.value.trim()))return msg('Kiểm tra thông tin người nhận');let row=wh?[...t,sap.value.trim(),part.value,mpn.value,+q.value,unit.value,rec.value.trim(),choice.hidden?note.value:choice.value,by.value,loc.value.trim(),cost.value.trim()]:[...t,sap.value.trim(),part.value,mpn.value,+q.value,unit.value,'',rec.value.trim(),'',loc.value.trim().toUpperCase(),cost.value.trim(),by.value,'',note.value];try{await commit({[wh?'wh':'op']:[row,...extra]},'Thêm '+(wh?'WH':'Optimain')+' · '+row[3]+' × '+row[6]+' · '+by.value)}catch(err){return alert(err.message)}
-extra.unshift(row);if(!Object.hasOwn(users,pc))localStorage.setItem('handover.by.'+pc,by.value.trim());filters();resetEntry();document.querySelector('.scroll').scrollTo(0,0);msg('Đã lưu giao dịch')}
-function popup(title,body){modal.innerHTML='<div class="flex"><h2>'+title+'</h2><button class="plain push" onclick="modal.close()">✕</button></div>'+body;modal.showModal()}
+sap.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();if(sap.reportValidity()){q.focus();q.select()}}}
+function popup(title,body){modal.innerHTML='<div class="flex"><h2>'+title+'</h2><button class="plain push" aria-label="Đóng" onclick="modal.close()">✕</button></div>'+body;modal.showModal()}
 function report(){if(!all().length)return msg('Chưa có giao dịch để xuất.');popup('Xuất Excel theo tuần','<label>Năm<select id="exportYear" onchange="changeExportYear()"></select></label><label>Tuần bàn giao<select id="wk" onchange="summarize()">'+opts(weeks())+'</select></label><p>'+(wh?'Toàn bộ vị trí trong một sheet WH.':'File gồm 3 sheet. Toolroom và Lab dùng chung một sheet.')+'</p><div id="summary"></div><div class="actions flex"><button class="plain push" onclick="modal.close()">Hủy</button><button id="download" class="primary" onclick="save()">'+icon('down')+'Tải Excel</button></div>');chooseYear('exportYear','wk');summarize()}
 function changeExportYear(){wk.innerHTML=opts(weeks($('exportYear').value));summarize()}
 function changeBMYear(){$('bmWeek').innerHTML=opts(weeks($('bmYear').value));clearPlan()}
@@ -2333,10 +2620,10 @@ function tab(next){
  document.body.classList.toggle('wh',wh);ot.className=wh?'':'primary';wt.className=wh?'primary':''
  localLabel.textContent=wh?'Local to':'Location';remarkLabel.textContent=wh?'Remarks':'Remark'
  hint.textContent=wh?'Remarks tự điền theo SAP No từ sheet Vietnamese.':'Dùng nút Điền BM No. & giá để cập nhật các dòng đã lưu theo tuần.'
- heads.innerHTML='<tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr>';lists();identity();filters();
+ heads.innerHTML='<tr><th>Thao tác</th>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr>';lists();identity();filters();
  let d=drafts[wh]||['','',cfg.defaultUnit,1]
  ;[sap.value,rec.value,unit.value,q.value]=d;mapVN();lookup();unit.value=d[2];receiver()
- if(d.length>4){loc.value=d[4];cost.value=d[5];if(!note.readOnly)note.value=d[6];choice.value=d[7]}
+ renderMode();if(d.length>4){loc.value=d[4];cost.value=d[5];if(!note.readOnly)note.value=d[6];choice.value=d[7]}
 }
 function schema(){$('schemaText').textContent=[
  'All spare parts · Material, Material Description, MPN, BUn. Thay thế danh mục vật tư.',
